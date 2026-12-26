@@ -1,0 +1,20 @@
+{
+  "appId": "com.level29ent.aftertheflood",
+  "appName": "After the Flood",
+  "webDir": "dist",
+  "backgroundColor": "#171f19",
+  "loggingBehavior": "none",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "backgroundColor": "#171f19",
+    "webContentsDebuggingEnabled": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

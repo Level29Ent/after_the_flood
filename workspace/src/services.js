@@ -41,8 +41,8 @@ export class CooperativeRoom{
   channel.on('broadcast',{event:'packet'},({payload:p})=>{if(!p||p.sender===this.id)return; if(p.type==='transform'){this.players[p.sender]={...p.data,id:p.sender,received:performance.now()};this.handlers.transform?.(p.sender,p.data);return;} if(p.type==='requestSnapshot'&&this.isHost){this.handlers.snapshotRequest?.();return;} this.handlers.event?.(p.type,p.data,p.sender);});
   return new Promise((resolve,reject)=>{let settled=false;const timeout=setTimeout(()=>{if(!settled){settled=true;this.connected=false;this.handlers.status?.('Connection timed out — solo is still available.');this.leave();reject(new Error('Unable to reach the co-op service.'));}},12000);
    channel.subscribe(async status=>{
-    if(status==='SUBSCRIBED'){this.connected=true;await channel.track({id:this.id,joinedAt:this.joinedAt,name:`Survivor ${this.id.slice(0,3).toUpperCase()}`});this.send('requestSnapshot',{});this.handlers.status?.(`Connected to ${this.roomCode}`);if(!settled){settled=true;clearTimeout(timeout);resolve();}}
-    else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){this.connected=false;this.handlers.status?.('Connection interrupted — reconnecting…');if(!settled){settled=true;clearTimeout(timeout);reject(new Error('Co-op service could not connect.'));}}
+    if(this.channel!==channel)return;if(status==='SUBSCRIBED'){this.connected=true;await channel.track({id:this.id,joinedAt:this.joinedAt,name:`Survivor ${this.id.slice(0,3).toUpperCase()}`});this.send('requestSnapshot',{});this.handlers.status?.(`Connected to ${this.roomCode}`);if(!settled){settled=true;clearTimeout(timeout);resolve();}}
+    else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){if(this.channel!==channel)return;this.connected=false;this.handlers.status?.('Connection interrupted — reconnecting…');if(!settled){settled=true;clearTimeout(timeout);void this.leave();reject(new Error('Co-op service could not connect.'));}}
    });
   });
  }
