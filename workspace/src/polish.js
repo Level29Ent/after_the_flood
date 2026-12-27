@@ -181,7 +181,7 @@ export function createPolish(ctx){
  function hub(){
    show('hub','<div class="hub-brand"><img src="./brand/level29-logo.png" alt="Level 29 Entertainment"><div><span class="panel-kicker">LEVEL 29 ENTERTAINMENT · HOUSTON, TX</span><h2>More from Level 29</h2></div></div><p class="panel-intro">Explore other Level 29 games. These links are optional and open only when you choose them. Leaving this page saves your progress.</p><div class="promo-grid">'+
    CROSS_PROMO.map(g=>'<a class="promo-card" data-external href="'+g.url+'" target="_blank" rel="noopener noreferrer"><strong>'+g.name+'</strong><span>'+g.description+'</span><small>Open game ↗</small></a>').join('')+
-   '</div><div class="panel-footer"><a class="secondary l29-link" data-external href="https://level29ent.com/" target="_blank" rel="noopener noreferrer">Visit level29ent.com ↗</a><button class="secondary" data-action="close">Back to After the Flood</button></div>');
+   '</div><div class="panel-footer"><a class="secondary l29-link" data-external href="https://level29ent.com/beta" target="_blank" rel="noopener noreferrer">More Level 29 Games ↗</a><a class="secondary l29-link" data-external href="https://level29ent.com/" target="_blank" rel="noopener noreferrer">Visit level29ent.com ↗</a><button class="secondary" data-action="close">Back to After the Flood</button></div>');
  }
  function settings(){
    show('settings','<span class="panel-kicker">MAKE YOURSELF COMFORTABLE</span><h2>Settings & accessibility</h2>'+
